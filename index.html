@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Limitless Gym Gondia (Unisex)</title>
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --card: #161a20;
+      --card-border: #262c36;
+      --text: #f3f5f8;
+      --muted: #9aa4b2;
+      --accent: #ff5722;
+      --chip-bg: #1f252e;
+      --chip-active: rgba(255, 87, 34, 0.16);
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px 14px 32px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 87, 34, 0.15);
+      color: #ff8a65;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--chip-bg);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .chip.active {
+      background: var(--chip-active);
+      border-color: var(--accent);
+      color: #ffab91;
+    }
+
+    .shuffle-btn {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .shuffle-btn:active {
+      transform: scale(0.97);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 118px;
+      background: #0f1216;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .tip {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .cta-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 87, 34, 0.28);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cta-btn.copied {
+      background: var(--success);
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.28);
+    }
+
+    .steps-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+
+    .fallback-link {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      color: #ff8a65;
+      font-size: 13px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">Quick Google Review</div>
+      <h1>LIMITLESS GYM GONDIA (UNISEX)</h1>
+      <p class="subtitle">Tap what you liked, tweak a word if you want, then copy and paste on Google.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-label">
+        <span>1. Pick Highlights</span>
+      </div>
+      <div class="chips" id="chipContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">
+        <span>2. Your Review Draft</span>
+        <button type="button" class="shuffle-btn" id="shuffleBtn">Shuffle Wording</button>
+      </div>
+      <textarea id="reviewBox" placeholder="Select highlights above or write your review here..."></textarea>
+      <p class="tip">Tip: Adding your trainer's name or favorite workout makes your review even more helpful.</p>
+    </div>
+
+    <button type="button" class="cta-btn" id="copyGoBtn">Copy &amp; Open Google Review</button>
+    <p class="steps-note" id="statusText">Next: Tap the stars on Google, long-press the text box, and hit <strong>Paste</strong>.</p>
+    <a class="fallback-link" href="https://search.google.com/local/writereview?placeid=ChIJl0T827qvKzoRXQ7lMGJ1hY0" target="_blank" rel="noopener">Open Google Review directly without copying</a>
+  </div>
+
+  <script>
+    const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJl0T827qvKzoRXQ7lMGJ1hY0";
+
+    const HIGHLIGHTS = [
+      {
+        id: "equipment",
+        label: "Modern Equipment",
+        phrases: [
+          "the machines and free weights are well-maintained and cover every muscle group",
+          "they have solid, modern equipment for both strength training and cardio",
+          "the workout equipment is in great condition with plenty of plates and dumbbells"
+        ]
+      },
+      {
+        id: "clean",
+        label: "Clean & Hygienic",
+        phrases: [
+          "the entire gym floor and washrooms are kept very clean and hygienic",
+          "cleanliness and hygiene are clearly a priority here",
+          "the space feels fresh, tidy, and well-sanitized every day"
+        ]
+      },
+      {
+        id: "trainers",
+        label: "Helpful Trainers",
+        phrases: [
+          "the trainers are knowledgeable, approachable, and genuinely help with form",
+          "the coaching staff is supportive and always ready to guide you",
+          "you get great guidance from the trainers whether you are a beginner or experienced"
+        ]
+      },
+      {
+        id: "vibe",
+        label: "Great Workout Vibe",
+        phrases: [
+          "the overall energy and workout atmosphere keep you motivated",
+          "the crowd and vibe are super positive and focused",
+          "it has a great training environment that pushes you to stay consistent"
+        ]
+      },
+      {
+        id: "unisex",
+        label: "Comfortable Unisex Space",
+        phrases: [
+          "it is a safe, respectful, and comfortable unisex gym for everyone",
+          "the unisex environment is welcoming and well-managed",
+          "both men and women can train comfortably without any hassle"
+        ]
+      },
+      {
+        id: "space",
+        label: "Spacious Floor",
+        phrases: [
+          "there is good floor space so it never feels overly cramped",
+          "the layout is spacious and well-ventilated",
+          "you get plenty of room to move through your sets smoothly"
+        ]
+      },
+      {
+        id: "value",
+        label: "Value for Money",
+        phrases: [
+          "membership plans are very reasonable for the facilities offered",
+          "it offers great value for money in Gondia",
+          "the quality of the setup easily justifies the fee"
+        ]
+      }
+    ];
+
+    const OPENERS = [
+      "Had a great workout experience at Limitless Gym Gondia.",
+      "One of the best gyms to train at in Gondia.",
+      "Really enjoying my workouts at Limitless Gym.",
+      "Highly recommend Limitless Gym Gondia if you are serious about fitness."
+    ];
+
+    const CLOSERS = [
+      "Definitely worth joining!",
+      "Glad I chose this gym.",
+      "Keep up the great work!",
+      "A solid place to stay consistent with fitness."
+    ];
+
+    const selected = new Set(["equipment", "vibe"]);
+    let manuallyEdited = false;
+
+    const chipContainer = document.getElementById("chipContainer");
+    const reviewBox = document.getElementById("reviewBox");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const copyGoBtn = document.getElementById("copyGoBtn");
+    const statusText = document.getElementById("statusText");
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function generateDraft() {
+      if (selected.size === 0) {
+        reviewBox.value = "Great experience training at Limitless Gym Gondia! Friendly atmosphere and solid facilities.";
+        return;
+      }
+
+      const chosenPhrases = [];
+      HIGHLIGHTS.forEach((item) => {
+        if (selected.has(item.id)) {
+          chosenPhrases.push(pickRandom(item.phrases));
+        }
+      });
+
+      let body = "";
+      if (chosenPhrases.length === 1) {
+        body = capitalize(chosenPhrases[0]) + ".";
+      } else if (chosenPhrases.length === 2) {
+        body = capitalize(chosenPhrases[0]) + ", and " + chosenPhrases[1] + ".";
+      } else {
+        const last = chosenPhrases.pop();
+        body = capitalize(chosenPhrases.join(", ")) + ", and " + last + ".";
+      }
+
+      reviewBox.value = `${pickRandom(OPENERS)} ${body} ${pickRandom(CLOSERS)}`;
+    }
+
+    function renderChips() {
+      chipContainer.innerHTML = "";
+      HIGHLIGHTS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (selected.has(item.id) ? " active" : "");
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => {
+          if (selected.has(item.id)) {
+            selected.delete(item.id);
+          } else {
+            selected.add(item.id);
+          }
+          renderChips();
+          if (!manuallyEdited) {
+            generateDraft();
+          }
+        });
+        chipContainer.appendChild(btn);
+      });
+    }
+
+    reviewBox.addEventListener("input", () => {
+      manuallyEdited = true;
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      manuallyEdited = false;
+      generateDraft();
+    });
+
+    function fallbackCopy(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      temp.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(temp);
+    }
+
+    copyGoBtn.addEventListener("click", async () => {
+      const text = reviewBox.value.trim();
+      if (text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (err) {
+            fallbackCopy(text);
+          }
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      copyGoBtn.classList.add("copied");
+      copyGoBtn.textContent = "Copied! Opening Google...";
+      statusText.innerHTML = "Review copied! Tap the stars on Google and hit <strong>Paste</strong>.";
+
+      setTimeout(() => {
+        window.location.href = GOOGLE_REVIEW_URL;
+      }, 650);
+    });
+
+    renderChips();
+    generateDraft();
+  </script>
+</body>
+</html>
